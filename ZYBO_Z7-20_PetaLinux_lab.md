@@ -20,19 +20,16 @@ Vitis 실습에서 만든 `system_wrapper.xsa`를 그대로 사용해 리눅스�
 ```bash
 sudo dpkg --add-architecture i386
 sudo apt update
-sudo apt install -y gcc g++ make net-tools xterm autoconf libtool texinfo \
-    zlib1g-dev zlib1g:i386 gcc-multilib libncurses5-dev libncursesw5-dev \
+sudo apt install -y build-essential gcc g++ make net-tools xterm autoconf libtool texinfo \
+    zlib1g-dev zlib1g:i386 gcc-multilib libncurses5-dev libncursesw5-dev libtinfo5 \
     libssl-dev flex bison chrpath socat diffstat gawk rsync bc cpio \
     python3 git unzip wget
 
 sudo dpkg-reconfigure dash          # "No" 선택 (bash 사용)
 
 mkdir -p ~/petalinux/2022.2
-chmod +x petalinux-v2022.1-04191534-installer.run
-
-sudo apt install -y build-essential
-
-./petalinux-v2022.1-04191534-installer.run -d ~/petalinux/2022.2 -p arm
+chmod +x petalinux-v2022.2-final-installer.run
+./petalinux-v2022.2-final-installer.run -d ~/petalinux/2022.2 -p arm
 source ~/petalinux/2022.2/settings.sh
 ```
 
@@ -322,6 +319,7 @@ sudo sh count.sh
 
 | 증상 | 확인할 것 |
 |---|---|
+| `Kconfig.syshw` 생성 실패, `libtinfo.so.5` 오류 | `sudo apt install libtinfo5` |
 | `/dev/uio*` 없음 | `cat /proc/cmdline`에 `of_id=generic-uio`가 있는지, 커널 UIO 설정 |
 | 레지스터 접근 시 보드가 멈춤 | `BOOT.BIN`에 비트스트림 포함 여부, Base Address, `FCLK_CLK0` |
 | 빌드에서 `&zybo_axi_examples_0` 오류 | `pl.dtsi`의 실제 레이블 이름 |
