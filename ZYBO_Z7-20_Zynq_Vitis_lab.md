@@ -195,7 +195,7 @@ set_property -dict { PACKAGE_PIN M17 IOSTANDARD LVCMOS33 } [get_ports { led6_b }
 7. **Run Connection Automation**으로 `s_axi`를 `M_AXI_GP0`에 연결합니다.
 8. `sw`, `btn`, `led`, `led6_r`, `led6_g`, `led6_b` 핀을 선택해 **Make External**(Ctrl+T)을 실행하고, 생성된 포트 이름에서 **`_0`을 지웁니다**.
 9. **Address Editor**에서 Base Address를 `0x43C0_0000`으로 설정합니다.
-10. **Validate Design** → **Create HDL Wrapper** → **Generate Bitstream**.
+10. **Validate Design** → Sources에서 `system.bd` 우클릭 → **Create HDL Wrapper**. 이어서 **`system_wrapper`를 우클릭해 Set as Top**으로 지정한 뒤 **Generate Bitstream**을 실행합니다. `zybo_axi_examples`가 Top이면 AXI 신호가 FPGA 핀으로 잡혀 `[Place 30-58]` 오류가 납니다.
 11. **File → Export → Export Hardware** → *Include bitstream* → `system_wrapper.xsa`.
 
 ## 6. Vitis 애플리케이션
@@ -383,6 +383,7 @@ int main(void)
 
 | 증상 | 확인할 것 |
 |---|---|
+| `[Place 30-58]`, `s_axi_*` 핀 배치 실패 | Top 모듈이 `system_wrapper`인지 확인 |
 | 첫 레지스터 접근에서 멈춤 | 비트스트림 다운로드 여부, Base Address |
 | 터미널 출력 없음 | COM 포트, UART1 활성화, 115200 |
 | 비트스트림 생성 시 I/O 오류 | 외부 포트 이름의 `_0`, XDC 이름 일치 |
