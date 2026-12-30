@@ -29,6 +29,9 @@ sudo dpkg-reconfigure dash          # "No" 선택 (bash 사용)
 
 mkdir -p ~/petalinux/2022.2
 chmod +x petalinux-v2022.1-04191534-installer.run
+
+sudo apt install -y build-essential
+
 ./petalinux-v2022.1-04191534-installer.run -d ~/petalinux/2022.2 -p arm
 source ~/petalinux/2022.2/settings.sh
 ```
