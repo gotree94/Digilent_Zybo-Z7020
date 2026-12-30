@@ -8,7 +8,7 @@ Vitis 실습에서 만든 `system_wrapper.xsa`를 그대로 사용해 리눅스�
 
 | 항목 | 내용 |
 |---|---|
-| 호스트 PC | Ubuntu 22.04 LTS (64비트), 여유 디스크 100 GB 이상 권장 |
+| 호스트 PC | Ubuntu 20.04 LTS (64비트), 여유 디스크 100 GB 이상 권장 |
 | 도구 | PetaLinux 2022.2 installer |
 | 입력 파일 | `system_wrapper.xsa` (비트스트림 포함) |
 | 보드 | ZYBO Z7-20, microSD 카드, USB 케이블 |
